@@ -11,12 +11,3 @@ git clone https://github.com/cent4ur1/script.git; cd script/macos/; chmod +x ins
 ```
 
 Installs Homebrew, packages from `files/Brewfile`, oh-my-zsh, then restores `~/.aerospace.toml`, `~/.zshrc`, and `~/.config/*`. Existing files are backed up to `~/.dotfiles-backup-<timestamp>/`. It changes no macOS animation/dock/menubar defaults.
-
-## Sync (save this Mac's state)
-
-```shell
-cd script/macos/; ./sync.sh
-```
-
-Copies `~/.config/*`, `~/.aerospace.toml`, `~/.zshrc`, and the brew state (`Brewfile`, `formulae.txt`, `casks.txt`) into `macos/files/`, then commits with the current date/time and pushes. No prompts; exits quietly when nothing changed.
-
