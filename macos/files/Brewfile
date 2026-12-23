@@ -36,6 +36,8 @@ brew "gh"
 brew "git"
 # OpenGL and OpenGL ES reference compiler for shading languages
 brew "glslang"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
 # Interpreted, interactive, object-oriented programming language
@@ -102,6 +104,8 @@ brew "python@3.12"
 brew "python@3.13"
 # Terminal based Media Player Client with album art support
 brew "rmpc"
+# Professional grade Roblox development tools
+brew "rojo"
 # Safe, concurrent, practical language
 brew "rust"
 # 7-Zip is a file archiver with a high compression ratio
@@ -114,6 +118,8 @@ brew "switchaudio-osx"
 brew "transmission-cli"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Library to create, extract, and modify Windows Imaging files
+brew "wimlib"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen"
 # Blazing fast terminal file manager written in Rust, based on async I/O
@@ -128,19 +134,29 @@ brew "felixkratz/formulae/sketchybar", trusted: true
 cask "nikitabobko/tap/aerospace", trusted: true
 # Multi-track audio editor and recorder
 cask "audacity"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
+# Virtual Audio Driver
+cask "blackhole-2ch"
 # Web browser focusing on privacy
 cask "brave-browser"
+# Plugin-based AI agent desktop application
+cask "deepseek-harness"
 # Voice and text chat software
 cask "discord"
+# Emulator to play GameCube and Wii games
+cask "dolphin"
 # Developer platform
 cask "dotnet-sdk"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # Web browser
 cask "firefox"
+# Monospaced typeface designed for source code
 cask "font-hack"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Monospaced San Francisco typeface for code and terminals
 cask "font-sf-mono"
+# San Francisco system typeface for Apple platforms
 cask "font-sf-pro"
 # Free and open-source image editor
 cask "gimp"
@@ -148,8 +164,6 @@ cask "gimp"
 cask "gopher64"
 # Speech to text application
 cask "handy"
-# Media system
-cask "jellyfin"
 # Keyboard customiser
 cask "karabiner-elements"
 # GPU-based terminal emulator
@@ -162,14 +176,14 @@ cask "localsend"
 cask "monitorcontrol"
 # Smooths scrolling and set mouse scroll directions independently
 cask "mos"
+# Mouse control with the keyboard
+cask "mouseless"
 # Tool for editing metadata of audio files including MP3, FLAC, OGG, and more
 cask "mp3tag"
 # VPN client
 cask "mullvad-vpn"
 # Open-source software for live streaming and screen recording
 cask "obs"
-# Rhythm game
-cask "osu"
 # Control your tools with a few keystrokes
 cask "raycast"
 # Online multiplayer game platform

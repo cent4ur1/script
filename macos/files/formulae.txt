@@ -41,6 +41,7 @@ git-lfs
 glib
 glslang
 gmp
+gnupg
 gnutls
 gobject-introspection
 gradle
@@ -63,6 +64,7 @@ libadwaita
 libao
 libarchive
 libass
+libassuan
 libb2
 libbluray
 libdatrie
@@ -70,10 +72,13 @@ libde265
 libedit
 libepoxy
 libevent
+libgcrypt
 libgit2
+libgpg-error
 libheif
 libid3tag
 libidn2
+libksba
 libmicrohttpd
 libmikmod
 libmpdclient
@@ -98,6 +103,7 @@ libtool
 libudfread
 libunibreak
 libunistring
+libusb
 libuv
 libvmaf
 libvorbis
@@ -138,6 +144,7 @@ nettle
 nicotine-plus
 ninja
 nowplaying-cli
+npth
 opencode
 openjdk
 openjdk@17
@@ -152,6 +159,7 @@ p11-kit
 p7zip
 pango
 pcre2
+pinentry
 pixman
 pkgconf
 portaudio
@@ -165,6 +173,7 @@ python@3.15
 readline
 ripgrep
 rmpc
+rojo
 rubberband
 rust
 sdl2-compat
@@ -193,6 +202,7 @@ vulkan-headers
 vulkan-loader
 wavpack
 webp
+wimlib
 x264
 x265
 xcodegen

@@ -168,13 +168,53 @@ alias spy3='sudo python3'
 
 alias pyvenv='source $HOME/Documents/dev/python-arm/bin/activate'
 
-alias gitupdate='git add .;git commit -m "update"; git push'
+alias gitupdate='git add . && git commit -m "Automated Git Update $(date "+%Y-%m-%d %H:%M:%S")" && git push'
 
 alias m='rmpc'
 alias n='nvim'
 
 #alias sed='gsed'
 alias nic='nicotine & disown'
+
+screenrec() {
+  local out="$HOME/Recordings/$(date '+%d/%m/%Y/%H:%M').mkv"
+  mkdir -p "${out:h}" || return 1
+  [[ -e $out ]] && { print -u2 "Already exists: $out"; return 1; }
+
+  local vf="scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=60"
+  local mix="amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95"
+
+  if [[ $OSTYPE == darwin* ]]; then
+    # System audio comes from BlackHole; mic is the macOS default input
+    ffmpeg \
+      -thread_queue_size 1024 -f avfoundation -framerate 60 -capture_cursor 1 \
+      -pixel_format nv12 -i "Capture screen 0:BlackHole 2ch" \
+      -thread_queue_size 1024 -f avfoundation -i ":default" \
+      -filter_complex "[0:v]${vf}[v];[0:a][1:a]${mix}[a]" \
+      -map "[v]" -map "[a]" \
+      -c:v h264_videotoolbox -b:v 12M -pix_fmt yuv420p \
+      -c:a aac -b:a 192k "$out"
+
+  elif [[ $XDG_SESSION_TYPE == wayland ]]; then
+    gpu-screen-recorder -w portal -s 1920x1080 -f 60 \
+      -a "default_output|default_input" -o "$out"
+
+  else
+    # X11 with PulseAudio or PipeWire (pipewire-pulse)
+    local sink="$(pactl get-default-sink)"
+    local mic="$(pactl get-default-source)"
+    ffmpeg \
+      -thread_queue_size 1024 -f x11grab -framerate 60 -i "$DISPLAY" \
+      -thread_queue_size 1024 -f pulse -i "${sink}.monitor" \
+      -thread_queue_size 1024 -f pulse -i "$mic" \
+      -filter_complex "[0:v]${vf}[v];[1:a][2:a]${mix}[a]" \
+      -map "[v]" -map "[a]" \
+      -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
+      -c:a aac -b:a 192k "$out"
+  fi
+}
+
+alias rec='screenrec'
 
 mpv() {
   # Check if first arg is a URL or file (passthrough to real mpv)
