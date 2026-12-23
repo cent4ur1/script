@@ -9,5 +9,3 @@ AeroSpace + sketchybar + borders setup. Configs live in `macos/files/`.
 ```shell
 git clone https://github.com/cent4ur1/script.git; cd script/macos/; chmod +x install.sh; ./install.sh
 ```
-
-Installs Homebrew, packages from `files/Brewfile`, oh-my-zsh, then restores `~/.aerospace.toml`, `~/.zshrc`, and `~/.config/*`. Existing files are backed up to `~/.dotfiles-backup-<timestamp>/`. It changes no macOS animation/dock/menubar defaults.
