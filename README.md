@@ -1,4 +1,4 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/66a4f04b-3431-4f5a-a72b-00e73a157952" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/49393b7b-bb82-43ea-b270-e902552cd769" />
 
 # macOS dotfiles
 
