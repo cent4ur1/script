@@ -20,11 +20,3 @@ cd script/macos/; ./sync.sh
 
 Copies `~/.config/*`, `~/.aerospace.toml`, `~/.zshrc`, and the brew state (`Brewfile`, `formulae.txt`, `casks.txt`) into `macos/files/`, then commits with the current date/time and pushes. No prompts; exits quietly when nothing changed.
 
-## Layout
-
-```
-macos/
-  install.sh   # fresh-Mac installer
-  sync.sh      # sync this Mac -> files/ + push
-  files/       # ~/.config/* + .aerospace.toml + .zshrc + Brewfile/lists
-```
